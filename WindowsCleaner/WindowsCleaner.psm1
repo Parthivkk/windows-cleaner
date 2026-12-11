@@ -436,6 +436,12 @@ function Invoke-CleanerClean {
         }
     }
 
+    # The user already confirmed the whole batch above (or passed -Force), so do
+    # not prompt again for every single file. ShouldProcess still honours -WhatIf,
+    # and an explicit -Confirm still asks per file. This also keeps the cmdlet
+    # working in non-interactive hosts, where a per-file prompt would throw.
+    if (-not $PSBoundParameters.ContainsKey('Confirm')) { $ConfirmPreference = 'None' }
+
     $protected = Get-CleanerProtectedPath
     foreach ($r in $scan) {
         $t = $r.Target

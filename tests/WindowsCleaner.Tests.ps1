@@ -63,6 +63,11 @@ Describe 'Scan and clean' {
         Test-Path $root | Should -BeTrue
     }
 
+    It '-Force works without -Confirm:$false (non-interactive hosts)' {
+        $r = Invoke-CleanerClean -Target $target -Force
+        $r.Deleted | Should -Be 2
+    }
+
     It 'does not follow links out of the target folder' {
         $link = Join-Path $root 'link'
         try { New-Item -ItemType Junction -Path $link -Target $keep -ErrorAction Stop | Out-Null }

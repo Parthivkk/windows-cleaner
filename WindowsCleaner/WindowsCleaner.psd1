@@ -1,6 +1,6 @@
 @{
     RootModule        = 'WindowsCleaner.psm1'
-    ModuleVersion     = '0.1.0'
+    ModuleVersion     = '0.1.1'
     GUID              = '6f1d6a2e-4b7c-4f0e-9a51-2c7e3b8d9f10'
     Author            = 'Parthivkk'
     Description       = 'Safely find and remove junk files (temp, caches, update leftovers, crash dumps) that waste space on the Windows C: drive. Dry-run by default.'
