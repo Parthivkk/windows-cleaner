@@ -1,0 +1,20 @@
+name: test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        shell: [pwsh, powershell]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pester
+        shell: ${{ matrix.shell }}
+        run: |
+          Install-Module Pester -MinimumVersion 5.0 -Force -Scope CurrentUser -SkipPublisherCheck
+          Import-Module Pester -MinimumVersion 5.0
+          $r = Invoke-Pester -Path ./tests -Output Detailed -PassThru
+          if ($r.FailedCount -gt 0) { exit 1 }
+      - name: Scan only (no deletion)
+        shell: ${{ matrix.shell }}
+        run: ./Clean-CDrive.ps1 -ReportPath report.json
