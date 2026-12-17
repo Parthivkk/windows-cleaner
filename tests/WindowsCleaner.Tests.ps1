@@ -11,7 +11,7 @@ Describe 'Format-CleanerSize' {
 Describe 'Built-in targets' {
     It 'defines the expected targets' {
         $names = (Get-CleanerTarget).Name
-        foreach ($n in 'UserTemp', 'WindowsTemp', 'WindowsUpdateCache', 'RecycleBin', 'CrashDumps', 'ThumbnailCache', 'BrowserCache') {
+        foreach ($n in 'UserTemp', 'WindowsTemp', 'WindowsUpdateCache', 'RecycleBin', 'CrashDumps', 'ThumbnailCache', 'BrowserCache', 'UnityCache') {
             $names | Should -Contain $n
         }
     }

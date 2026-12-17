@@ -72,6 +72,7 @@ Or just double-click `run-cleaner.cmd` to scan.
 | `ShaderCache` | DirectX, NVIDIA and AMD shader caches | |
 | `WindowsLogs` | CBS, DISM, setup logs older than 7 days | ✔ |
 | `AppCaches` | Teams, Discord, Spotify, VS Code, npm and pip caches | |
+| `UnityCache` | Unity package, GI and shader caches, Unity Hub cache and logs (older than 1 day). Your projects, installed editors and Asset Store downloads are not touched. | |
 
 Everything on this list is rebuilt automatically by Windows or the app when needed. Close your browsers before cleaning to free the most space.
 
