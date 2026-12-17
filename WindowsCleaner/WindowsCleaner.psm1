@@ -251,6 +251,25 @@ function Get-CleanerTarget {
                 $(if ($local) { Join-Path $local 'npm-cache\_cacache' }),
                 $(if ($local) { Join-Path $local 'pip\Cache' })
             )
+
+        # Unity: only caches that Unity and Unity Hub rebuild or re-download on
+        # their own. Installed editors, your projects, Asset Store downloads
+        # (%APPDATA%\Unity\Asset Store-5.x) and game save data (LocalLow) are
+        # deliberately left alone. Files touched in the last day are skipped so
+        # an open editor is not disturbed.
+        New-CleanerTarget -Name 'UnityCache' -MinAgeDays 1 `
+            -Description 'Unity package, GI and shader caches, Unity Hub cache and old editor logs (re-downloaded or rebuilt when needed)' `
+            -Path @(
+                $(if ($local) { Join-Path $local 'Unity\cache' }),
+                $(if ($local) { Join-Path $local 'Unity\Caches' }),
+                $(if ($local) { Join-Path $local 'Unity\Editor\Logs' }),
+                $(if ($local) { Join-Path $local 'UnityHub\Cache' }),
+                $(if ($roaming) { Join-Path $roaming 'UnityHub\Cache' }),
+                $(if ($roaming) { Join-Path $roaming 'UnityHub\Code Cache' }),
+                $(if ($roaming) { Join-Path $roaming 'UnityHub\GPUCache' }),
+                $(if ($roaming) { Join-Path $roaming 'UnityHub\logs' }),
+                $(if ($roaming) { Join-Path $roaming 'Unity\Caches' })
+            )
     )
 
     # Drop empty path entries (e.g. env vars that do not exist on this machine).
